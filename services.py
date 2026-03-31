@@ -93,6 +93,7 @@ def search_student(students, name):
 
 def update_product(students, name, new_age=None, new_course=None, new_state=None):
     """ """
+
     if name in students:
         if (
             new_age is not None
@@ -111,10 +112,21 @@ def update_product(students, name, new_age=None, new_course=None, new_state=None
 
 def delete_student(students, name):
     """ """
-    if name in students:
-        print(f"\033[1;34mStudent found.\033[0m")
-        del students[name]
-        print(f"Student '{name} deteted successfully'")
-        print("--------------------------------------------")
+    if not name:
+        print("\nInvalid input. Please enter a valid student name.")
+    elif name == "":
+        print("\nInvalid input. Please enter a valid student name.")
     else:
-        print(f"\033[1;31mStudent '{name}' not found or does not exist.\033[0m")
+        for student_id, details in students.items():
+            found = False
+            if details["name"].lower() == name.lower():
+                print(f"\033[1;34mStudent found.\033[0m")
+                del students[student_id]
+                print(f"Student '{name} deteted successfully'")
+                print("--------------------------------------------")
+                found = True
+
+            if not found:
+                print(
+                    f"\n \033[1;31mStudent '{name}' not found or does not exist.\033[0m"
+                )

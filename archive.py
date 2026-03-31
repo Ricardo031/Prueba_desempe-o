@@ -14,13 +14,14 @@ def save_csv(inventory, filename="store.csv"):
             writer = csv.writer(file)
             # Encabezado en español según requerimiento de carga
             writer.writerow(["id", "name", "age", "course", "state"])
-            for name, details in inventory.items():
+            for id, details in inventory.items():
                 writer.writerow(
                     [
-                        details["id"],
-                        name.capitalize(),
+                        details["name"].capitalize(),
+                        id,
                         details["age"],
-                        details["course", details["state"]],
+                        details["course"],
+                        details["state"],
                     ]
                 )
         print(f"\033[1;32mInventory saved successfully to {filename}\033[0m")

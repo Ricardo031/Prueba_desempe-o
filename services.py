@@ -26,15 +26,14 @@ def add_students(students, name, age, course, state=True):
         elif state == False:
             state = str("deactivated")
         student_id = id_generate(students)
-        student = {
-            "id": student_id,
+        students[student_id] = {
+            "name": name,
             "age": age,
             "course": course,
             "state": state,
         }
-        students[name] = student
-    print(f"\033[1;32mStudent '{name}' added successfully.\033[0m")
-    print("-----------------------------------------------")
+        print(f"\033[1;32mStudent '{name}' added successfully.\033[0m")
+        print("-----------------------------------------------")
 
 
 def show_students(students):
@@ -49,9 +48,9 @@ def show_students(students):
         # elif students[name]["state"] == False:
         #     students[name]["state"] = str("deactivated")
         print("\033[1;34mCurrent students:\033[0m")
-        for name, details in students.items():
+        for id, details in students.items():
             print(
-                f"Id: {details['id']} | Name: {name} | Age: {details['age']} | Course: {details['course']} | State: {details['state']}"
+                f"Id: {id} | Name: {details['name']} | Age: {details['age']} | Course: {details['course']} | State: {details['state']}"
             )
         print("\033[93m -----------------------------------\033[00m")
 
@@ -60,30 +59,36 @@ def search_student(students, name):
     """
     #?Args:
     """
-    current_name = name
-    while True:
 
-        if current_name in students:
-            print(f"\n \033[1;34mStudent found.\033[0m")
-            print(
-                f"Id: {students[current_name]['id']}\nName: {current_name}\nAge: {students[current_name]['age']} \nCourse: {students[current_name]['course']} \nState: {students[current_name]['state']}"
-            )
-            return f"34mSuccess. if you want to continue searching, press '3'."
-        elif current_name == "":
-            print("\nInvalid input. Please enter a valid student current_name.")
+    while True:
+        if not name:
+            print("\nInvalid input. Please enter a valid student name.")
+        elif name == "":
+            print("\nInvalid input. Please enter a valid student name.")
         else:
-            print(
-                f"\n \033[1;31mStudent '{current_name}' not found or does not exist.\033[0m"
-            )
+            found = False
+            for student_id, details in students.items():
+                if details["name"].lower() == name.lower():
+                    print(f"\n \033[1;34mStudent found.\033[0m")
+                    print(
+                        f"Id: {student_id}\nName: {details['name']}\nAge: {details['age']} \nCourse: {details['course']} \nState: {details['state']}"
+                    )
+                    found = True
+                    break
+
+            if not found:
+                print(
+                    f"\n \033[1;31mStudent '{name}' not found or does not exist.\033[0m"
+                )
 
         leave = input(
-            "Do you want to try searching for another student? (Enter new current_name or 'exit' to leave): "
+            "Do you want to try searching for another student? (Enter new name or 'exit' to leave): "
         ).strip()
 
         if leave.lower() == "exit":
-            return f"\033[1;34mSearch for '{current_name}' completed.\033[0m"
+            return f"\033[1;34mSearch for '{name}' completed.\033[0m"
 
-        current_name = leave
+        name = leave
 
 
 def update_product(students, name, new_age=None, new_course=None, new_state=None):
